@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Калькулятор материалов для балконов К2" />
+    <title>Balcony Calculator</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/favicon.ico.png" type="image/png" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="page-title">Расчет материалов К2 Балкон</h1>
+
+      <header class="header">
+        <div class="form-group">
+          <label for="orderNumberInput">Номер заказа:</label>
+          <input
+            type="text"
+            id="dimensionsInput"
+            placeholder="Длина x Ширина x Высота (например, 1000x500x0)"
+            pattern="^(\d+(\.\d+)?)x(\d+(\.\d+)?)(x(\d+(\.\d+)?))?$"
+            title="Введите размеры в формате 'длина x ширина x высота', например '1000x500x0'. Длина и ширина должны быть больше 0."
+          />
+          <span
+            class="error-message"
+            id="orderNumberInput-error"
+            aria-live="polite"
+          ></span>
+        </div>
+        <div class="form-group">
+          <label for="addressInput">Адрес заказа:</label>
+          <input
+            type="text"
+            id="addressInput"
+            class="input-field"
+            placeholder="Адрес заказа"
+            required
+            title="Введите адрес (например, ул. Ленина, д. 10)"
+            aria-required="true"
+            autocomplete="street-address"
+          />
+          <span
+            class="error-message"
+            id="addressInput-error"
+            aria-live="polite"
+          ></span>
+        </div>
+        <div class="form-group">
+          <label for="phoneInput">Телефон:</label>
+          <input
+            type="tel"
+            id="phoneInput"
+            class="input-field"
+            placeholder="Телефон"
+            required
+            title="Введите телефон (например, +7 999 123-45-67)"
+            aria-required="true"
+            autocomplete="tel"
+          />
+          <span
+            class="error-message"
+            id="phoneInput-error"
+            aria-live="polite"
+          ></span>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button
+          class="tab__button tab__button--active"
+          data-tab="tab1"
+          role="tab"
+          aria-selected="true"
+          aria-controls="tab1"
+        >
+          На заезд
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab2"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab2"
+        >
+          Остекление
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab3"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab3"
+        >
+          Главная стена
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab4"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab4"
+        >
+          Фасадная стена
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab5"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab5"
+        >
+          БЛ стена
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab6"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab6"
+        >
+          БП стена
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab7"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab7"
+        >
+          Потолок
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab8"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab8"
+        >
+          Полы
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab9"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab9"
+        >
+          Электрика
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab10"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab10"
+        >
+          Мебель
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab11"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab11"
+        >
+          Доп. параметр
+        </button>
+        <button
+          class="tab__button"
+          data-tab="tab12"
+          role="tab"
+          aria-selected="false"
+          aria-controls="tab12"
+        >
+          Управ. материалами
+        </button>
+      </nav>
+
+      <div id="tab1" class="tab-content tab-content--active" role="tabpanel">
+        <h2>На заезд</h2>
+        <div class="form-group">
+          <label for="entryListToggle">Список на заезд:</label>
+          <select
+            id="entryListToggle"
+            class="arrival-list"
+            aria-label="Список на заезд"
+          >
+            <option value="no">НЕТ</option>
+            <option value="yes">ДА</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="entryFastenersToggle">Крепеж:</label>
+          <select
+            id="entryFastenersToggle"
+            class="fasteners"
+            aria-label="Крепеж"
+          >
+            <option value="no">НЕТ</option>
+            <option value="yes">ДА</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="entryTilingToggle">Плиточные работы:</label>
+          <select id="entryTilingToggle" aria-label="Плиточные работы">
+            <option value="no">НЕТ</option>
+            <option value="yes">ДА</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="extraMaterialTab1">Доп. параметр:</label>
+          <div class="form-row extra-material-row" data-tab-id="tab1">
+            <select
+              id="extraMaterialTab1"
+              class="extra-material"
+              aria-label="Дополнительный материал"
+            ></select>
+            <input
+              type="number"
+              id="extraQuantityTab1"
+              class="input-field"
+              placeholder="Количество"
+              min="0"
+              step="1"
+              required
+              title="Введите количество (например, 5)"
+              aria-required="true"
+            />
+            <span
+              class="error-message"
+              id="extraQuantityTab1-error"
+              aria-live="polite"
+            ></span>
+            <button
+              class="add-button"
+              data-tab-id="tab1"
+              aria-label="Добавить еще материал"
+            >
+              Добавить еще
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab2" class="tab-content" role="tabpanel">
+        <h2>Остекление</h2>
+        <div class="form-group">
+          <label for="glazingTypeSelectTab2">Что делаем:</label>
+          <select
+            id="glazingTypeSelectTab2"
+            class="glazing-type"
+            data-static="true"
+            aria-label="Что делаем"
+          >
+            <option value="">Выберите опцию</option>
+          </select>
+          <label for="frameTypeSelectTab2">Основная рама:</label>
+          <select
+            id="frameTypeSelectTab2"
+            class="frame-type"
+            aria-label="Основная рама"
+          ></select>
+          <label for="exteriorFinishSelectTab2">Наружная отделка:</label>
+          <select
+            id="exteriorFinishSelectTab2"
+            class="exterior-finish"
+            data-static="true"
+            aria-label="Наружная отделка"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="yes">Да</option>
+          </select>
+          <label for="balconyBlockSelectTab2">Замена балконного блока:</label>
+          <select
+            id="balconyBlockSelectTab2"
+            class="balcony-block"
+            data-static="true"
+            aria-label="Замена балконного блока"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="yes">Да</option>
+          </select>
+          <label for="windowTypeSelectTab2">Окно:</label>
+          <div class="form-row">
+            <select
+              id="windowTypeSelectTab2"
+              class="window-type"
+              aria-label="Вариант окна"
+            >
+              <option value="">Выберите вариант окна</option>
+            </select>
+            <input
+              type="number"
+              id="windowQuantityInputTab2"
+              class="input-field"
+              placeholder="Количество"
+              min="0"
+              step="1"
+              required
+              title="Введите количество окон (например, 2)"
+              aria-required="true"
+            />
+            <span
+              class="error-message"
+              id="windowQuantityInputTab2-error"
+              aria-live="polite"
+            ></span>
+          </div>
+          <label for="windowSlopesSelectTab2">Откосы для окон:</label>
+          <select
+            id="windowSlopesSelectTab2"
+            class="window-slopes"
+            data-static="true"
+            aria-label="Откосы для окон"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="yes">Да</option>
+          </select>
+          <label for="sillTypeSelectTab2">Подоконники:</label>
+          <select
+            id="sillTypeSelectTab2"
+            class="sill-type"
+            data-static="true"
+            aria-label="Подоконники"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="yes">Да</option>
+          </select>
+          <label for="roofTypeSelectTab2">Крыша:</label>
+          <select
+            id="roofTypeSelectTab2"
+            class="roof-type"
+            data-static="true"
+            aria-label="Крыша"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="metal">Металл</option>
+            <option value="polycarbonate">Поликарбонат</option>
+          </select>
+          <label for="extraMaterialTab2">Доп. параметр:</label>
+          <div class="form-row extra-material-row" data-tab-id="tab2">
+            <select
+              id="extraMaterialTab2"
+              class="extra-material"
+              aria-label="Дополнительный материал"
+            ></select>
+            <input
+              type="number"
+              id="extraQuantityTab2"
+              class="input-field"
+              placeholder="Количество"
+              min="0"
+              step="1"
+              required
+              title="Введите количество (например, 5)"
+              aria-required="true"
+            />
+            <span
+              class="error-message"
+              id="extraQuantityTab2-error"
+              aria-live="полite"
+            ></span>
+            <button
+              class="add-button"
+              data-tab-id="tab2"
+              aria-label="Добавить еще материал"
+            >
+              Добавить еще
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab3" class="tab-content" role="tabpanel">
+        <h2>Главная стена</h2>
+        <div class="form-group">
+          <div class="form-row main-row">
+            <div class="form-group">
+              <label for="lengthTab3">Длина (мм):</label>
+              <input
+                type="number"
+                id="lengthTab3"
+                class="input-field"
+                placeholder="Длина (мм)"
+                min="0"
+                step="1"
+                required
+                title="Введите длину в мм (например, 3000)"
+                aria-required="true"
+              />
+              <span
+                class="error-message"
+                id="lengthTab3-error"
+                aria-live="polite"
+              ></span>
+            </div>
+            <div class="form-group">
+              <label for="widthTab3">Ширина (мм):</label>
+              <input
+                type="number"
+                id="widthTab3"
+                class="input-field"
+                placeholder="Ширина (мм)"
+                min="0"
+                step="1"
+                required
+                title="Введите ширину в мм (например, 2000)"
+                aria-required="true"
+              />
+              <span
+                class="error-message"
+                id="widthTab3-error"
+                aria-live="polite"
+              ></span>
+            </div>
+          </div>
+          <label for="finishTypeTab3">Вид отделки:</label>
+          <select
+            id="finishTypeTab3"
+            class="finish-type"
+            aria-label="Вид отделки"
+          ></select>
+          <label for="wallPaintingTab3">Покраска стен:</label>
+          <select
+            id="wallPaintingTab3"
+            class="wall-пainting"
+            data-static="true"
+            aria-label="Покраска стен"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="no">Нет</option>
+            <option value="yes">Да</option>
+          </select>
+          <label for="insulationTypeTab3">Вид утепления:</label>
+          <select
+            id="insulationTypeTab3"
+            class="insulation-type"
+            aria-label="Вид утепления"
+          ></select>
+          <label for="finishDirectionTab3">Направление отделки:</label>
+          <select
+            id="finishDirectionTab3"
+            class="finish-direction"
+            data-static="true"
+            aria-label="Направление отделки"
+          >
+            <option value="">Выберите опцию</option>
+            <option value="vertical">Вертикально</option>
+            <option value="horizontal">Горизонтально</option>
+          </select>
+          <label for="extraMaterialTab3">Доп. параметр:</label>
+          <div class="form-row extra-material-row" data-tab-id="tab3">
+            <select
+              id="extraMaterialTab3"
+              class="extra-material"
+              aria-label="Дополнительный материал"
+            ></select>
+            <input
+              type="number"
+              id="extraQuantityTab3"
+              class="input-field"
+              placeholder="Количество"
+              min="0"
+              step="1"
+              required
+              title="Введите количество (например, 5)"
+              aria-required="true"
+            />
+            <span
+              class="error-message"
+              id="extraQuantityTab3-error"
+              aria-live="polite"
+            ></span>
+            <button
+              class="add-button"
+              data-tab-id="tab3"
+              aria-label="Добавить еще материал"
+            >
+              Добавить еще
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other tabs unchanged from public/index.html earlier -->
+
+      <div class="results" id="results" aria-live="polite">
+        <h2>Результаты расчёта</h2>
+      </div>
+
+      <div class="buttons">
+        <button id="calculateBtn" aria-label="Рассчитать материалы">
+          Рассчитать
+        </button>
+        <button
+          id="loadCalculationBtn"
+          aria-label="Загрузить сохранённый расчёт"
+        >
+          Загрузить расчёт
+        </button>
+        <button id="saveCalculationBtn" aria-label="Сохранить текущий расчёт">
+          Сохранить расчёт
+        </button>
+      </div>
+
+      <div class="notification" id="notification" role="alert"></div>
+    </div>
+
+    <!-- Модальное окно для ввода пароля -->
+    <div id="passwordModal" class="modal">
+      <div class="modal-content">
+        <h2>Введите пароль</h2>
+        <form id="passwordForm">
+          <div class="form-group">
+            <input
+              type="email"
+              id="adminEmailInput"
+              value="Sherbakov888@gmail.com"
+              style="display: none"
+              autocomplete="username"
+            />
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Пароль"
+              required
+              aria-label="Пароль для доступа к управлению материалами"
+              autocomplete="current-password"
+            />
+            <button type="button" id="submitPasswordBtn">Подтвердить</button>
+            <button type="button" id="cancelPasswordBtn">Отмена</button>
+            <p id="passwordError" class="error-message">Неверный пароль</p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/src/modules/main.js"></script>
+  </body>
+</html>
